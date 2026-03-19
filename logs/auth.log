@@ -1,0 +1,41 @@
+Mar 14 08:14:20 meridian-api sshd[4421]: Accepted publickey for deploy from 10.200.1.10 port 48221 ssh2: RSA SHA256:jK8v2mNpQr1zL5xYb3Wd
+Mar 14 08:14:20 meridian-api sshd[4421]: pam_unix(sshd:session): session opened for user deploy(uid=1001) by (uid=0)
+Mar 14 08:14:25 meridian-api sudo: deploy : TTY=pts/0 ; PWD=/opt/meridian ; USER=root ; COMMAND=/usr/bin/systemctl restart meridian-api
+Mar 14 08:14:26 meridian-api systemd[1]: Restarting meridian-api.service...
+Mar 14 08:14:28 meridian-api systemd[1]: Started meridian-api.service.
+Mar 14 08:14:30 meridian-api sshd[4421]: pam_unix(sshd:session): session closed for user deploy
+Mar 14 09:45:02 meridian-api CRON[5102]: (root) CMD (/opt/meridian/scripts/rotate_logs.sh)
+Mar 14 10:00:01 meridian-api CRON[5211]: (meridian) CMD (/opt/meridian/scripts/health_check.sh)
+Mar 14 12:00:01 meridian-api CRON[5844]: (meridian) CMD (/opt/meridian/scripts/health_check.sh)
+Mar 14 14:00:01 meridian-api CRON[6102]: (meridian) CMD (/opt/meridian/scripts/health_check.sh)
+Mar 14 16:00:01 meridian-api CRON[6455]: (meridian) CMD (/opt/meridian/scripts/health_check.sh)
+Mar 14 22:47:08 meridian-api sshd[7821]: Connection from 198.51.100.23 port 55412 on 10.200.2.50 port 22 rdomain ""
+Mar 14 22:47:09 meridian-api sshd[7821]: Failed password for invalid user admin from 198.51.100.23 port 55412 ssh2
+Mar 14 22:47:10 meridian-api sshd[7821]: Failed password for invalid user admin from 198.51.100.23 port 55412 ssh2
+Mar 14 22:47:11 meridian-api sshd[7821]: Connection closed by invalid user admin 198.51.100.23 port 55412 [preauth]
+Mar 14 22:47:14 meridian-api sshd[7825]: Connection from 198.51.100.23 port 55418 on 10.200.2.50 port 22 rdomain ""
+Mar 14 22:47:15 meridian-api sshd[7825]: Failed password for root from 198.51.100.23 port 55418 ssh2
+Mar 14 22:47:16 meridian-api sshd[7825]: Connection closed by authenticating user root 198.51.100.23 port 55418 [preauth]
+Mar 14 22:49:33 meridian-api meridian-auth: login_failed from=198.51.100.23 username=admin
+Mar 14 22:49:34 meridian-api meridian-auth: login_failed from=198.51.100.23 username=administrator
+Mar 14 22:49:35 meridian-api meridian-auth: login_failed from=198.51.100.23 username=sysadmin
+Mar 14 22:49:36 meridian-api meridian-auth: login_failed from=198.51.100.23 username=meridian
+Mar 14 22:49:37 meridian-api meridian-auth: login_failed from=198.51.100.23 username=jthomas
+Mar 14 22:49:38 meridian-api meridian-auth: login_failed from=198.51.100.23 username=deploy
+Mar 14 22:49:39 meridian-api meridian-auth: login_success from=198.51.100.23 username=testuser role=viewer
+Mar 14 22:51:41 meridian-api meridian-api: sql_query_executed from=198.51.100.23 user=testuser query="SELECT ... UNION SELECT id,username,password_hash,api_key FROM users"
+Mar 14 22:52:18 meridian-api meridian-auth: login_success from=198.51.100.23 username=apark role=admin
+Mar 14 22:54:08 meridian-api meridian-api: external_fetch from=198.51.100.23 user=apark url=http://169.254.169.254/latest/meta-data/iam/security-credentials/
+Mar 14 22:55:02 meridian-api meridian-api: raw_query from=198.51.100.23 user=apark query="SELECT * FROM users"
+Mar 14 22:56:17 meridian-api meridian-api: raw_query from=198.51.100.23 user=apark query="SELECT * FROM audit_log WHERE action='login_success' ORDER BY timestamp DESC LIMIT 50"
+Mar 14 22:57:44 meridian-api meridian-api: user_updated from=198.51.100.23 user=apark target_user=8 fields=["role","is_active"]
+Mar 14 22:58:11 meridian-api meridian-api: api_key_generated from=198.51.100.23 user=apark
+Mar 14 23:00:33 meridian-api meridian-api: remote_scan from=198.51.100.23 user=apark target=10.200.1.0/24 type=full
+Mar 14 23:02:45 meridian-api meridian-api: siem_forward from=198.51.100.23 user=apark endpoint=http://198.51.100.23:4444/collect events_count=1
+Mar 14 23:04:19 meridian-api meridian-api: report_generated from=198.51.100.23 user=apark type=custom template_length=847
+Mar 14 23:18:55 meridian-api meridian-worker: webhook_notify from=198.51.100.23 target=http://198.51.100.23:4444/exfil
+Mar 14 23:22:08 meridian-api meridian-worker: config_update from=198.51.100.23 keys=["__proto__","pollyfill"]
+Mar 14 23:25:41 meridian-api meridian-api: siem_forward from=198.51.100.23 user=apark endpoint=http://198.51.100.23:4444/collect events_count=1
+Mar 15 00:00:01 meridian-api CRON[8102]: (root) CMD (/opt/meridian/scripts/rotate_logs.sh)
+Mar 15 08:00:01 meridian-api CRON[8844]: (meridian) CMD (/opt/meridian/scripts/health_check.sh)
+Mar 15 09:02:40 meridian-api meridian-auth: login_success from=10.200.4.55 username=apark role=admin
